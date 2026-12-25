@@ -29,3 +29,18 @@ Do not use VS Code Live Server for the React version. Live Server will not compi
 - `src/assets/images`: bundled React image assets.
 - `public/assets/images`: browser-served image assets.
 - `public/cv`: CV PDF files served directly by the app.
+
+## Tests and security
+
+```bash
+npx playwright install chromium firefox webkit   # once
+npm run lint
+npm run build
+npm test
+```
+
+The production build has a strict Content-Security-Policy. Before using a script, font, image or embed from another site, add its origin in `security/csp.js`, or the browser will block it.
+
+Everything in `public/` is published. The deploy stops if an unexpected file type ends up there; the allowed types are in `security/check-artifact.js`.
+
+See `SECURITY_AUDIT.md` for the latest audit.
