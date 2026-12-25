@@ -7,6 +7,8 @@ updates:
     cooldown:
       default-days: 7
     groups:
+      vite: # the React plugin requires a matching Vite major version
+        patterns: [vite, "@vitejs/*"]
       npm-minor-and-patch:
         update-types: [minor, patch]
 
