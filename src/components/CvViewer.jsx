@@ -9,7 +9,6 @@ export default function CvViewer() {
   const renderRunRef = useRef(0);
   const lastRenderWidthRef = useRef(0);
   const [status, setStatus] = useState("loading");
-  const [errorMessage, setErrorMessage] = useState("");
   const renderPdfUrl = useMemo(() => `${cvPdf}?v=${Date.now()}`, []);
 
   useEffect(() => {
@@ -75,7 +74,6 @@ export default function CvViewer() {
 
     const loadPdf = async () => {
       setStatus("loading");
-      setErrorMessage("");
       clearPages();
 
       try {
@@ -111,12 +109,8 @@ export default function CvViewer() {
         return () => resizeObserver.disconnect();
       } catch (error) {
         if (!isCancelled && renderRunRef.current === currentRun) {
+          console.error("CV preview failed:", error);
           setStatus("error");
-          setErrorMessage(
-            error instanceof Error
-              ? error.message
-              : "The CV PDF could not be loaded.",
-          );
         }
       }
     };
@@ -166,7 +160,7 @@ export default function CvViewer() {
         {status === "error" && (
           <div className="cv-state cv-state--error" role="alert">
             <strong>Could not load the CV preview.</strong>
-            <span>{errorMessage}</span>
+            <span>Please use the Open PDF or Download button instead.</span>
           </div>
         )}
         <div className="cv-pages" ref={pagesRef} />

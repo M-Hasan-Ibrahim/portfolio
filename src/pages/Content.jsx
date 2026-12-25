@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import CvViewer from "../components/CvViewer.jsx";
 import PageShell from "../components/PageShell.jsx";
 import contentPosts from "../data/contentPosts.json";
 
