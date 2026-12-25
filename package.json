@@ -28,6 +28,6 @@
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.1",
-    "vite": "^7.3.8"
+    "vite": "^8.4.4"
   }
 }
